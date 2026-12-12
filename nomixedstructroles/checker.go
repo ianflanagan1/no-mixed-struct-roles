@@ -201,7 +201,7 @@ func (c checker) checkInstances() {
 	for id := range c.Pass.TypesInfo.Instances {
 		ids = append(ids, id)
 	}
-	slices.SortFunc(ids, func(a, b *ast.Ident) int { return cmp.Compare(a.Pos(), b.Pos()) })
+	slices.SortFunc(ids, func(a *ast.Ident, b *ast.Ident) int { return cmp.Compare(a.Pos(), b.Pos()) })
 	for _, id := range ids {
 		switch t := c.Pass.TypesInfo.Instances[id].Type.(type) {
 		case *types.Named:
