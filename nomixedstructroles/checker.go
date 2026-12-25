@@ -58,7 +58,7 @@ func firstNonValue(structs []structroles.Struct) (structroles.Struct, bool) {
 // checkValue reports a value struct without a parse function, and its
 // fields that a value can't have.
 func (c checker) checkValue(s structroles.Struct) {
-	if !s.HasParse {
+	if !c.Roles.HasParseFunction(s.Type) {
 		name := s.Type.Name()
 		if s.Type.Parent() == c.Pass.Pkg.Scope() {
 			c.Pass.Reportf(s.Type.Pos(), "%s is a value by shape but has no parse function: give it a parse function, Parse… or parse…, returning (%s, error)",
