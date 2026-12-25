@@ -44,6 +44,10 @@ func TestARecordFieldWithoutATagUnexportedOrHoldingAProjectTypeOtherThanARecordI
 	run(t, "example.com/record")
 }
 
+func TestARecordThatDeclaresAMethodIsReportedAtEachMethod(t *testing.T) {
+	run(t, "example.com/recordmethods")
+}
+
 func TestARecordHoldingForeignTypesOtherRecordsAndTheirPointersSlicesAndMapsIsNotReported(t *testing.T) {
 	run(t, "example.com/recordallowed")
 }

@@ -11,6 +11,7 @@ In short: a struct the module declares is **empty** (no fields), a **record** (a
 - **A value holding a shell marker**, which only a value pinned by its parse function can do: `Next *Job`, `Err error`, `At time.Time`, a project shell or record.
 - **A value by shape with no parse function**: give it one, `Parse…` or `parse…`, returning `(T, error)`, or `(Pair[A, B], error)` for a generic `Pair`. One declared inside a function, which no parse function can return, is told to move to package level.
 - **A record field** with no tag or an empty one, an unexported or blank one, or one holding a project type other than a record or an empty struct (`Port`, `[]Port`, `map[string]Port`, `*Handler`, a project interface), looking through unnamed and project named pointers, slices, maps and arrays. A record holds built-in, standard-library and other modules' types, other records, and slices, maps and pointers of these; its adapter converts to and from project types.
+- **A method of a record**, with a value or a pointer receiver, in a test file or not, at each method's declaration. A record holds only plain data that an adapter reads or writes at a boundary, and struct-roles classifies a struct with a tag as a record before it looks at its methods, so a tagged shell such as a driven adapter would otherwise pass as one. Move the method to a shell that holds the record or, if the struct is a shell, remove its field tags.
 - **A package that declares a value beside a shell or a record**, at each value's declaration, naming the first shell or record.
 - **A generic value instantiated with a type argument that isn't value-safe**: spelled out, `Pair[[]int, int]`, `lib.Pair[time.Time, int]`, or made by instantiating a generic function whose parameters or results hold one, `parsePair([]string{}, 1)`.
 
@@ -20,6 +21,7 @@ These pass:
 - A record holding pointers, slices and maps of standard-library and other modules' types and of other records, project named slices of records, `any` and funcs.
 - Empty structs, anywhere: no rule applies to them, a value or record may hold them, and they don't make a package mixed.
 - A package of shells and records.
+- A record that embeds another record, and a shell with methods that holds a record.
 - A value holding another package's value whose only parse function is unexported, which export data leaves out: its class comes from struct-roles' fact.
 - A generic shell instantiated with anything.
 

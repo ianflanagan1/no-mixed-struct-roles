@@ -36,6 +36,7 @@ func (c checker) checkStructs() {
 			}
 		case structroles.ClassRecord:
 			c.checkRecordFields(s.Type.Name(), s.Fields)
+			c.checkRecordMethods(s.Type)
 		case structroles.ClassShell, structroles.ClassEmpty:
 		}
 	}
@@ -114,6 +115,19 @@ func (c checker) checkFieldName(owner string, class structroles.Class, field *ty
 		c.Pass.Reportf(field.Pos(), "%s %s has blank field _: remove it; every field of a %s is exported", class, owner, class)
 	case !field.Exported():
 		c.Pass.Reportf(field.Pos(), "%s %s has unexported field %s: export it; every field of a %s is exported", class, owner, field.Name(), class)
+	}
+}
+
+// checkRecordMethods reports each method that the record tn declares: a
+// record holds data, and code that acts on it belongs to a shell.
+func (c checker) checkRecordMethods(tn *types.TypeName) {
+	named, ok := tn.Type().(*types.Named)
+	if !ok {
+		return
+	}
+	for method := range named.Methods() {
+		c.Pass.Reportf(method.Pos(), "record %s declares method %s: a record holds only plain data that an adapter reads or writes at a boundary; move the method to a shell that holds the record, or, if %s is a shell, remove its field tags",
+			tn.Name(), method.Name(), tn.Name())
 	}
 }
 

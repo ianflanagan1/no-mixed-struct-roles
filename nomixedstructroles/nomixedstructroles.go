@@ -13,6 +13,8 @@
 //     record field, and a record field holding a project type that isn't a
 //     record or an empty struct, through unnamed and project named
 //     pointers, slices, maps and arrays;
+//   - a method of a record, with a value or a pointer receiver, at its
+//     declaration, since a record holds only plain data;
 //   - a value struct in a package that also declares a shell or a record,
 //     at each value struct's declaration;
 //   - an instantiation of a generic project value struct with a type
